@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+   
+
+    .container {
+        background: white;
+        width: 800px;
+        margin: 60px auto;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    
+
+    #question {
+        font-size: 24px;
+        font-weight: bold;
+        color: black;
+        margin-bottom: 25px;
+    }
+
+    button {
+        padding: 12px 20px;
+        margin: 8px;
+        width: 70%;
+        font-size: 18px;
+        border-radius: 8px;
+        background-color:white;
+        cursor: grab;
+        }
+
+    button:hover {
+        background-color: green;
+    }
+
+    #result {
+        font-size: 26px;
+        font-weight: bold;
+        margin-top: 25px;
+        color: black;
+    }
+</style>
+</head>
+
+<body style=" background-color:lightblue;
+        background-size: cover;">
+
+<div class="container">
+    <h1 style=" font-size: 40px;color: black; margin-bottom: 20px;">QuizTime</h1>
+
+    <p id="question"></p>
+
+    <button onclick="choose('A')" id="btnA"></button><br>
+    <button onclick="choose('B')" id="btnB"></button><br>
+    <button onclick="choose('C')" id="btnC"></button><br>
+    <button onclick="choose('D')" id="btnD"></button><br>
+
+    <button onclick="nextQuestion()" style="background:black; color:white; width:150px;">Next</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+let quiz = [
+  {
+    question: "1. What is the full form of HTML?",
+    options: ["Hyper Text Markup Language","Hyper text makeup language","Hyper title makeup language","None of the above"],
+    answer: "Hyper Text Markup Language"
+  },
+  {
+    question: "2. Which is the largest planet?",
+    options: ["Earth", "Mars", "Jupiter", "Venus"],
+    answer: "Jupiter"
+  },
+  {
+    question: "3. What is 5 + 3?",
+    options: ["5", "8", "10", "15"],
+    answer: "8"
+  },
+  {
+    question: "4. Water chemical formula?",
+    options: ["H2O2", "H2O", "HO2", "O2H"],
+    answer: "H2O"
+  },
+  {
+    question: "5. CSS stands for?",
+    options: ["Creative Style Sheets","Cascading Style Sheets","Computer Style Sheets","Colorful Style Sheets"],
+    answer: "Cascading Style Sheets"
+  }
+];
+
+let index = 0;
+let score = 0;
+let selected = "";
+
+function loadQuestion() 
+{
+  document.getElementById("question").innerText = quiz[index].question;
+  document.getElementById("btnA").innerText = quiz[index].options[0];
+  document.getElementById("btnB").innerText = quiz[index].options[1];
+  document.getElementById("btnC").innerText = quiz[index].options[2];
+  document.getElementById("btnD").innerText = quiz[index].options[3];
+}
+
+function choose(optionIndex)
+ {
+  selected = document.getElementById("btn" + optionIndex).innerText;
+}
+
+function nextQuestion()
+ {
+  if (selected === "") {
+    alert("Please choose an answer");
+    return;
+  }
+
+  if (selected === quiz[index].answer) {
+    score++;
+  }
+
+  selected = "";
+  index++;
+
+  if (index >= quiz.length) {
+    document.getElementById("result").innerText = "Your Score: " + score;
+    document.getElementById("question").innerText = "";
+    document.getElementById("btnA").style.display = "none";
+    document.getElementById("btnB").style.display = "none";
+    document.getElementById("btnC").style.display = "none";
+    document.getElementById("btnD").style.display = "none";
+    document.querySelector("button[onclick='nextQuestion()']").style.display = "none";
+    return;
+  }
+loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
